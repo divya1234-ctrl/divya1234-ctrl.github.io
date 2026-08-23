@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divya's GitHub Game Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin: 40px 0;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        header h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        /* Tech Stack Section */
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 15px;
+        }
+
+        .tech-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-badge:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .tech-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.3);
+            transition: left 0.3s ease;
+        }
+
+        .tech-badge:hover::before {
+            left: 100%;
+        }
+
+        /* Contribution Graph Game */
+        .game-container {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .contribution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(25px, 1fr));
+            gap: 4px;
+            margin: 20px 0;
+        }
+
+        .contribution-cell {
+            width: 25px;
+            height: 25px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #ddd;
+            position: relative;
+        }
+
+        .contribution-cell:hover {
+            transform: scale(1.2);
+        }
+
+        .contribution-cell.level-0 { background-color: #ebedf0; }
+        .contribution-cell.level-1 { background-color: #c6e48b; }
+        .contribution-cell.level-2 { background-color: #7bc96f; }
+        .contribution-cell.level-3 { background-color: #239a3b; }
+        .contribution-cell.level-4 { background-color: #196127; }
+
+        /* Interactive Game */
+        .game-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .game-header h3 {
+            color: #667eea;
+            font-size: 1.5em;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        /* Clicker Game */
+        .clicker-game {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .clicker-button {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .clicker-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .clicker-button:active {
+            transform: scale(0.95);
+        }
+
+        .floating-text {
+            position: absolute;
+            color: #667eea;
+            font-weight: bold;
+            pointer-events: none;
+            animation: float-up 1s ease-out forwards;
+        }
+
+        @keyframes float-up {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #eee;
+            border-radius: 15px;
+            margin: 15px 0;
+            overflow: hidden;
+            border: 2px solid #667eea;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        /* Achievements */
+        .achievements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .achievement {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #ddd;
+            transition: all 0.3s ease;
+        }
+
+        .achievement.unlocked {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .achievement-emoji {
+            font-size: 2.5em;
+            margin: 10px 0;
+        }
+
+        .achievement-name {
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 2em;
+            }
+
+            .clicker-button {
+                width: 120px;
+                height: 120px;
+                font-size: 1.5em;
+            }
+
+            .stats-bar {
+                gap: 15px;
+            }
+
+            .stat-value {
+                font-size: 1.8em;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .level-indicator {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Divya's Dev Profile</h1>
+            <p>Level Up Your GitHub Experience!</p>
+        </header>
+
+        <!-- Tech Stack Section -->
+        <div class="card">
+            <h2>⚙️ Tech Stack Unlocked</h2>
+            <div class="tech-stack" id="techStack">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Contribution Graph Game -->
+        <div class="card">
+            <h2>📊 Contribution Heat Map</h2>
+            <p style="color: #666; margin-bottom: 15px;">Click cells to simulate contributions!</p>
+            <div class="game-container">
+                <div class="contribution-grid" id="contributionGrid">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+            <div style="text-align: center; color: #666; margin-top: 15px;">
+                Total Contributions: <span id="totalContributions" style="font-weight: bold; color: #667eea;">0</span>
+            </div>
+        </div>
+
+        <!-- Main Clicker Game -->
+        <div class="game-section">
+            <div class="game-header">
+                <h3>🚀 Code Commits Clicker</h3>
+                <div class="level-indicator">Level: <span id="level">1</span></div>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat">
+                    <div class="stat-value" id="clicks">0</div>
+                    <div class="stat-label">Commits</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="cps">0.0</div>
+                    <div class="stat-label">Commits/sec</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="streak">0</div>
+                    <div class="stat-label">Streak</div>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%;">
+                    <span id="progressText">0/100</span>
+                </div>
+            </div>
+
+            <div class="clicker-game">
+                <button class="clicker-button" id="clickerButton">💻</button>
+                <p style="margin-top: 20px; color: #667eea; font-weight: bold;" id="clickFeedback"></p>
+            </div>
+
+            <!-- Achievements -->
+            <div>
+                <h3 style="color: #667eea; margin: 30px 0 20px;">🏆 Achievements</h3>
+                <div class="achievements" id="achievements">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Power-ups Section -->
+        <div class="card">
+            <h2>⚡ Power-Ups</h2>
+            <p style="color: #666; margin-bottom: 15px;">Boost your clicking power!</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px;" id="powerUps">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <footer>
+            <p>🌟 Keep coding, keep committing! Made with 💜 by Divya</p>
+        </footer>
+    </div>
+
+    <script>
+        // Game State
+        const gameState = {
+            clicks: 0,
+            cps: 0,
+            streak: 0,
+            level: 1,
+            totalContributions: 0,
+            powerUps: {
+                multiplier: 1,
+                autoClicker: 0
+            },
+            achievements: [
+                { id: 'first-commit', name: 'First Commit', emoji: '🎯', requirement: 1 },
+                { id: 'speed-demon', name: 'Speed Demon', emoji: '⚡', requirement: 100 },
+                { id: 'code-warrior', name: 'Code Warrior', emoji: '⚔️', requirement: 500 },
+                { id: 'legend', name: 'Legend', emoji: '👑', requirement: 1000 },
+                { id: 'infinity', name: 'Infinity Gems', emoji: '💎', requirement: 5000 },
+                { id: 'godmode', name: 'God Mode', emoji: '🌟', requirement: 10000 }
+            ],
+            unlockedAchievements: []
+        };
+
+        // Tech Stack Data
+        const techStack = [
+            { name: 'TypeScript', color: '#3178C6' },
+            { name: 'JavaScript', color: '#F7DF1E' },
+            { name: 'React', color: '#61DAFB' },
+            { name: 'Node.js', color: '#339933' },
+            { name: 'Python', color: '#3776AB' },
+            { name: 'HTML5', color: '#E34C26' },
+            { name: 'CSS3', color: '#563D7C' },
+            { name: 'MongoDB', color: '#13AA52' }
+        ];
+
+        // Power-ups
+        const powerUps = [
+            { id: 'double-click', name: '2x Multiplier', cost: 50, effect: () => gameState.powerUps.multiplier *= 2 },
+            { id: 'auto-clicker', name: 'Auto Clicker', cost: 100, effect: () => gameState.powerUps.autoClicker++ },
+            { id: 'mega-boost', name: '5x Boost', cost: 500, effect: () => gameState.powerUps.multiplier *= 5 }
+        ];
+
+        // Initialize
+        function init() {
+            renderTechStack();
+            renderContributionGrid();
+            renderAchievements();
+            renderPowerUps();
+            setupEventListeners();
+            startAutoClicker();
+            updateDisplay();
+        }
+
+        // Render Tech Stack
+        function renderTechStack() {
+            const container = document.getElementById('techStack');
+            techStack.forEach(tech => {
+                const badge = document.createElement('div');
+                badge.className = 'tech-badge';
+                badge.textContent = tech.name;
+                badge.style.background = `linear-gradient(135deg, ${tech.color} 0%, ${tech.color}dd 100%)`;
+                badge.onclick = () => addTechBadgeBonus(tech.name);
+                container.appendChild(badge);
+            });
+        }
+
+        // Render Contribution Grid
+        function renderContributionGrid() {
+            const container = document.getElementById('contributionGrid');
+            for (let i = 0; i < 52; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'contribution-cell level-0';
+                cell.dataset.level = 0;
+                cell.onclick = () => increaseContribution(cell);
+                container.appendChild(cell);
+            }
+        }
+
+        // Increase Contribution
+        function increaseContribution(cell) {
+            let level = parseInt(cell.dataset.level);
+            level = (level + 1) % 5;
+            cell.dataset.level = level;
+            cell.className = `contribution-cell level-${level}`;
+            gameState.totalContributions += (level === 0 ? -1 : 1);
+            document.getElementById('totalContributions').textContent = Math.max(0, gameState.totalContributions);
+        }
+
+        // Render Achievements
+        function renderAchievements() {
+            const container = document.getElementById('achievements');
+            gameState.achievements.forEach(achievement => {
+                const ach = document.createElement('div');
+                ach.className = 'achievement';
+                ach.dataset.id = achievement.id;
+                ach.innerHTML = `
+                    <div class="achievement-emoji">${achievement.emoji}</div>
+                    <div class="achievement-name">${achievement.name}</div>
+                    <div style="font-size: 0.75em; margin-top: 5px; opacity: 0.7;">Unlock: ${achievement.requirement}</div>
+                `;
+                container.appendChild(ach);
+            });
+        }
+
+        // Render Power-ups
+        function renderPowerUps() {
+            const container = document.getElementById('powerUps');
+            powerUps.forEach(pu => {
+                const button = document.createElement('button');
+                button.style.cssText = `
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    border: none;
+                    padding: 15px;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    font-weight: bold;
+                    transition: all 0.3s;
+                `;
+                button.innerHTML = `<div>${pu.name}</div><div style="font-size: 0.8em; margin-top: 5px;">Cost: ${pu.cost}</div>`;
+                button.onclick = () => buyPowerUp(pu);
+                button.onmouseover = () => button.style.transform = 'scale(1.05)';
+                button.onmouseout = () => button.style.transform = 'scale(1)';
+                container.appendChild(button);
+            });
+        }
+
+        // Click Handler
+        document.addEventListener('DOMContentLoaded', function() {
+            init();
+        });
+
+        function setupEventListeners() {
+            document.getElementById('clickerButton').addEventListener('click', click);
+        }
+
+        function click() {
+            const damage = (1 + gameState.powerUps.multiplier - 1) * (gameState.level * 0.5 + 1);
+            gameState.clicks += damage;
+            gameState.streak++;
+            gameState.level = Math.floor(gameState.clicks / 100) + 1;
+
+            checkAchievements();
+            updateDisplay();
+            showFloatingText('+' + Math.round(damage));
+
+            // Visual feedback
+            const button = document.getElementById('clickerButton');
+            button.style.transform = 'scale(0.95)';
+            setTimeout(() => { button.style.transform = 'scale(1)'; }, 100);
+        }
+
+        function addTechBadgeBonus(tech) {
+            gameState.clicks += 10;
+            updateDisplay();
+            showFloatingText('+10 🎁');
+        }
+
+        function buyPowerUp(pu) {
+            if (gameState.clicks >= pu.cost) {
+                gameState.clicks -= pu.cost;
+                pu.effect();
+                updateDisplay();
+                showFloatingText('⚡ Powered Up!');
+            }
+        }
+
+        function startAutoClicker() {
+            setInterval(() => {
+                if (gameState.powerUps.autoClicker > 0) {
+                    gameState.clicks += gameState.powerUps.autoClicker * 0.5 * gameState.powerUps.multiplier;
+                    updateDisplay();
+                }
+            }, 1000);
+        }
+
+        function checkAchievements() {
+            gameState.achievements.forEach(achievement => {
+                if (gameState.clicks >= achievement.requirement && !gameState.unlockedAchievements.includes(achievement.id)) {
+                    gameState.unlockedAchievements.push(achievement.id);
+                    const ach = document.querySelector(`[data-id="${achievement.id}"]`);
+                    ach.classList.add('unlocked');
+                    showFloatingText(`🏆 ${achievement.name}!`);
+                }
+            });
+        }
+
+        function showFloatingText(text) {
+            const floating = document.createElement('div');
+            floating.className = 'floating-text';
+            floating.textContent = text;
+            floating.style.left = Math.random() * 100 + 'px';
+            document.querySelector('.clicker-game').appendChild(floating);
+            setTimeout(() => floating.remove(), 1000);
+        }
+
+        function updateDisplay() {
+            document.getElementById('clicks').textContent = Math.round(gameState.clicks);
+            document.getElementById('level').textContent = gameState.level;
+            document.getElementById('streak').textContent = gameState.streak;
+            
+            const nextLevelRequirement = gameState.level * 100;
+            const currentProgress = (gameState.clicks % 100) / 100 * 100;
+            document.getElementById('progressFill').style.width = currentProgress + '%';
+            document.getElementById('progressText').textContent = Math.round(gameState.clicks % 100) + '/100';
+        }
+    </script>
+</body>
+</html>
